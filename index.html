@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The ICON Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Prompt:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #d5a745; /* สีทอง */
+            --primary-hover: #b58b30;
+            --text-header: #653924;   /* สีน้ำตาลเข้ม */
+            --text-main: #4a4a4a;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --input-bg: #f9f9f9;
+            --radius: 20px;
+            --shadow: 0 15px 40px rgba(101, 57, 36, 0.2);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            /* พื้นหลังตาม Link ที่ให้มา */
+            background-image: url('https://raw.githubusercontent.com/P2scalWang/Image22amz/main/BGJour.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container { 
+            width: 100%;
+            max-width: 800px; 
+            margin: 0 auto; 
+        }
+
+        /* --- Landing Page Styles (หน้าแรก) --- */
+        .landing-container {
+            text-align: center;
+            padding: 20px;
+            animation: fadeIn 1s ease;
+            /* padding-top: 40px;  <-- ปรับลดลงเพราะมีโลโก้แล้ว */
+        }
+
+        /* เพิ่มสไตล์สำหรับโลโก้หน้าแรกกลับเข้ามา */
+        .landing-logo {
+            width: 1000px;
+            max-width: 60%;
+            height: auto;
+            margin: 0 auto 20px auto;
+            display: block;
+            filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2));
+        }
+
+        /* หัวข้อ "Welcome to..." */
+        .landing-title {
+            font-family: 'Prompt', sans-serif;
+            font-weight: 900;
+            font-size: 3.5rem;
+            line-height: 1.2;
+            color: #E8B95E; /* สีทองสว่าง */
+            margin-bottom: 20px;
+            text-shadow: 
+                2px 2px 0px #653924, 
+                -1px -1px 0 #653924,  
+                1px -1px 0 #653924,
+                -1px 1px 0 #653924,
+                1px 1px 0 #653924;
+        }
+
+        /* Subtitle "ค้นพบพลัง..." */
+        .landing-subtitle {
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #E8B95E;
+            margin-bottom: 50px;
+            text-shadow: 
+                1.5px 1.5px 0px #653924, 
+                -0.5px -0.5px 0 #653924;
+        }
+
+        /* --- กล่องข้อความ (ไม่มีกรอบขาว) --- */
+        .landing-quote-box {
+            /* background: rgba(255, 255, 255, 0.6); */
+            /* backdrop-filter: blur(2px); */
+            /* border-radius: 20px; */
+            padding: 20px;
+            margin-bottom: 40px;
+            /* box-shadow: 0 4px 15px rgba(0,0,0,0.05); */
+        }
+
+        .landing-quote-text {
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.2rem;
+            color: #5a3a29; /* สีน้ำตาลเข้ม */
+            line-height: 1.8;
+            font-weight: 600;
+            text-shadow: 1px 1px 0 rgba(255,255,255,0.5); 
+        }
+        /* -------------------------------- */
+
+        /* ปุ่มเริ่ม */
+        .btn-start-landing {
+            background: linear-gradient(180deg, #d5a745 0%, #b8862d 100%);
+            color: white;
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            padding: 18px 60px;
+            border: 3px solid white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(101, 57, 36, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+        }
+
+        .btn-start-landing:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(101, 57, 36, 0.5);
+        }
+
+        /* --- Form Styles (หน้ากรอกข้อมูล & คำถาม) --- */
+        form {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(213, 167, 69, 0.3);
+            position: relative;
+            overflow: hidden;
+            display: none; /* ซ่อนฟอร์มไว้ก่อนในหน้าแรก */
+        }
+
+        form.show { display: block; animation: slideUp 0.8s ease; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Logo ในหน้า Form (ขนาดปกติ) */
+        .form-logo {
+            width: 120px;
+            display: block;
+            margin: 0 auto 20px auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--text-header);
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        /* Input Styles */
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-header); }
+        
+        input[type="text"], input[type="number"], textarea {
+            width: 100%; padding: 15px; 
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color); 
+            border-radius: 12px;
+            color: var(--text-header); 
+            font-family: 'Prompt', sans-serif;
+            font-size: 1rem; 
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none; 
+            border-color: var(--primary-color);
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(213, 167, 69, 0.1);
+        }
+        textarea { resize: vertical; min-height: 100px; }
+
+        /* Quiz Styles */
+        .quiz-group { margin-bottom: 30px; }
+        .question { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: var(--text-header); }
+        .options-grid { display: grid; gap: 10px; }
+        
+        .radio-label {
+            display: flex; align-items: center; padding: 12px 15px;
+            background-color: #fff; border: 1px solid var(--border-color);
+            border-radius: 10px; cursor: pointer; transition: all 0.2s;
+        }
+        .radio-label:hover { border-color: var(--primary-color); background-color: #fffcf5; }
+        input[type="radio"] { display: none; }
+        .radio-indicator {
+            width: 20px; height: 20px; border: 2px solid #ccc;
+            border-radius: 50%; margin-right: 15px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .radio-indicator::after {
+            content: ''; width: 10px; height: 10px; background-color: var(--primary-color);
+            border-radius: 50%; opacity: 0; transform: scale(0); transition: all 0.2s;
+        }
+        input[type="radio"]:checked + .radio-label { background-color: #fffcf0; border-color: var(--primary-color); }
+        input[type="radio"]:checked + .radio-label .radio-indicator { border-color: var(--primary-color); }
+        input[type="radio"]:checked + .radio-label .radio-indicator::after { opacity: 1; transform: scale(1); }
+        input[type="radio"]:checked + .radio-label .text-content { color: var(--text-header); font-weight: 600; }
+
+        /* Navigation Buttons */
+        .btn-group { margin-top: 30px; display: flex; gap: 10px; }
+        .btn-nav {
+            flex: 1; padding: 15px;
+            font-family: 'Prompt', sans-serif; font-size: 1rem; font-weight: 700;
+            border: none; border-radius: 50px; cursor: pointer;
+            text-transform: uppercase;
+        }
+        .btn-primary {
+            background: var(--primary-color); color: white;
+            box-shadow: 0 5px 15px rgba(213, 167, 69, 0.3);
+        }
+        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+        .btn-secondary { background: transparent; border: 1px solid #ccc; color: #888; }
+        .btn-secondary:hover { border-color: var(--text-header); color: var(--text-header); }
+
+        /* Steps Logic */
+        .form-step { display: none; }
+        .form-step.active { display: block; animation: fadeIn 0.5s; }
+
+        /* Modal Styles */
+        .modal {
+            display: none; position: fixed; z-index: 9999; left: 0; top: 0;
+            width: 100%; height: 100%; overflow: auto;
+            background-color: rgba(101, 57, 36, 0.8);
+            backdrop-filter: blur(5px);
+            align-items: center; justify-content: center; padding: 20px;
+        }
+        .modal.show { display: flex; opacity: 1; }
+        .modal-content {
+            background: #fff; padding: 30px; width: 100%; max-width: 600px;
+            border-radius: 20px; position: relative; border: 2px solid var(--primary-color);
+            max-height: 90vh; overflow-y: auto; text-align: left;
+        }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; color: #999; }
+        .modal-header { text-align: center; margin-bottom: 20px; }
+        .result-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--primary-color); font-weight: 900; }
+        .result-traits { font-size: 1.1rem; font-weight: 600; color: var(--text-header); }
+        .result-emoji { font-size: 4rem; display: block; margin-bottom: 10px; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-20px);} 60% {transform: translateY(-10px);} }
+        
+        /* Result Detail Styles */
+        .res-topic { color: var(--primary-color); font-weight: 700; margin-top: 15px; border-left: 3px solid var(--primary-color); padding-left: 10px; }
+        .res-text { font-size: 0.95rem; color: #555; margin-bottom: 10px; }
+        .res-keyword { background: #fffcf5; padding: 5px 10px; border-radius: 5px; font-weight: 600; color: var(--text-header); display: inline-block; margin-bottom: 15px; border: 1px solid #eee; }
+        .trick-box { background: #fffcf0; border: 1px dashed var(--primary-color); border-radius: 10px; padding: 15px; margin-top: 20px; }
+        .trick-header { color: var(--text-header); font-weight: 700; margin-bottom: 10px; }
+        .trick-list { padding-left: 20px; margin: 0; font-size: 0.9rem; color: #555; }
+        .capture-hint { font-size: 0.8rem; color: #aaa; text-align: center; margin-top: 20px; }
+
+        @media (max-width: 600px) {
+            .landing-container { padding-top: 20px; }
+            .landing-title { font-size: 2.5rem; }
+            .landing-subtitle { font-size: 1.2rem; }
+            .btn-start-landing { width: 100%; font-size: 1.4rem; }
+            form { padding: 25px; }
+            .btn-group { flex-direction: column-reverse; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="landingPage" class="landing-container">
+            
+            <img src="https://raw.githubusercontent.com/P2scalWang/Image22amz/main/queen.png" alt="Logo" class="landing-logo">
+
+            <div class="landing-title">
+                "Welcome to<br>The ICON Journey"
+            </div>
+            
+            <div class="landing-subtitle">
+                👑ค้นพบพลังในแบบของคุณกับวังมงกุฎทอง👑
+            </div>
+
+            <div class="landing-quote-box">
+                <div class="landing-quote-text">
+                    “The ICON Journey ถูกสร้างขึ้นเพื่อให้ทุกก้าวของคุณ<br>
+                    เต็มไปด้วยการดูแล ความอบอุ่น และการเติบโตอย่างแท้จริง<br>
+                    ทุกคนมีแสงของตัวเอง ที่นี่...เราจะช่วยให้คุณเห็นมันชัดขึ้น<br>
+                    และเปล่งประกายในวังมงกุฎทองอย่างงดงามที่สุด 👑✨”
+                </div>
+            </div>
+
+            <button class="btn-start-landing" onclick="startJourney()">เริ่มทำแบบสอบถาม</button>
+        </div>
+
+        <form id="quizForm">
+            
+            <div id="step1" class="form-step active">
+                <img src="https://raw.githubusercontent.com/P2scalWang/Image22amz/main/queen.png" alt="Logo" class="form-logo">
+                <h2 class="section-title">01. ข้อมูลส่วนตัว</h2>
+                
+                <div class="form-group">
+                    <label>ชื่อ-นามสกุล <span style="color:red">*</span></label>
+                    <input type="text" name="fullname" required>
+                </div>
+                <div class="form-group">
+                    <label>ชื่อเล่น <span style="color:red">*</span></label>
+                    <input type="text" name="nickname" required>
+                </div>
+                <div class="form-group">
+                    <label>อายุ <span style="color:red">*</span></label>
+                    <input type="number" name="age" required>
+                </div>
+                <div class="form-group">
+                    <label>ชื่อ TikTok ที่ใช้ในการไลฟ์</label>
+                    <input type="text" name="tiktok_id" placeholder="@yourname">
+                </div>
+                <div class="form-group">
+                    <label>ช่วงเวลาที่ว่างในการไลฟ์</label>
+                    <input type="text" name="avail_time">
+                </div>
+                <div class="form-group">
+                    <label>เลขที่บัญชี (ธนาคาร / เลขบัญชี / ชื่อเจ้าของบัญชี)</label>
+                    <input type="text" name="bank_details">
+                </div>
+                <div class="form-group">
+                    <label>ID LINE</label>
+                    <input type="text" name="line_id">
+                </div>
+                <div class="form-group">
+                    <label>Instagram</label>
+                    <input type="text" name="ig_id">
+                </div>
+                <div class="form-group">
+                    <label>งานที่เคยทำ / ประสบการณ์</label>
+                    <textarea name="experience"></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn-nav btn-secondary" onclick="backToLanding()">ย้อนกลับ</button>
+                    <button type="button" class="btn-nav btn-primary" onclick="goToStep(2)">ถัดไป (NEXT)</button>
+                </div>
+            </div>
+
+            <div id="step2" class="form-step">
+                 <img src="https://raw.githubusercontent.com/P2scalWang/Image22amz/main/queen.png" alt="Logo" class="form-logo">
+                <h2 class="section-title">02. ค้นหาตัวตน</h2>
+                <p style="color:#777; margin-bottom: 20px;">เลือกคำตอบที่ตรงกับความเป็นคุณมากที่สุด</p>
+
+                <div class="quiz-group">
+                    <p class="question">1. อะไรผลักดันให้คุณอยากไลฟ์มากที่สุด ? <span style="color:red">*</span></p>
+                    <div class="options-grid">
+                        <input type="radio" id="q1-f" name="q1" value="F" required><label for="q1-f" class="radio-label"><span class="radio-indicator"></span><span class="text-content">F. ต้องการแบ่งปันความสนุกและพลังบวก</span></label>
+                        <input type="radio" id="q1-g" name="q1" value="G"><label for="q1-g" class="radio-label"><span class="radio-indicator"></span><span class="text-content">G. อยากทำให้คนรู้สึกอบอุ่น สบายใจ</span></label>
+                        <input type="radio" id="q1-c" name="q1" value="C"><label for="q1-c" class="radio-label"><span class="radio-indicator"></span><span class="text-content">C. อยากมีพื้นที่สงบ พูดคุยเป็นตัวเอง</span></label>
+                        <input type="radio" id="q1-t" name="q1" value="T"><label for="q1-t" class="radio-label"><span class="radio-indicator"></span><span class="text-content">T. อยากสื่อสาร-แสดงความคิดของตัวเอง</span></label>
+                        <input type="radio" id="q1-a" name="q1" value="A"><label for="q1-a" class="radio-label"><span class="radio-indicator"></span><span class="text-content">A. อยากสร้างผลงานหรือโชว์ความคิดสร้างสรรค์</span></label>
+                    </div>
+                </div>
+                
+                <div class="quiz-group">
+                    <p class="question">2. ถ้าคุณเปิดไลฟ์ คนดูควร ”รู้สึกแบบไหน“ เกี่ยวกับคุณ ? <span style="color:red">*</span></p>
+                    <div class="options-grid">
+                        <input type="radio" id="q2-f" name="q2" value="F" required><label for="q2-f" class="radio-label"><span class="radio-indicator"></span><span class="text-content">F. สนุก เฮฮา อยู่ด้วยแล้วไม่เบื่อ</span></label>
+                        <input type="radio" id="q2-g" name="q2" value="G"><label for="q2-g" class="radio-label"><span class="radio-indicator"></span><span class="text-content">G. อบอุ่น เป็นพลังใจ</span></label>
+                        <input type="radio" id="q2-c" name="q2" value="C"><label for="q2-c" class="radio-label"><span class="radio-indicator"></span><span class="text-content">C. สงบ ชวนฟัง สบายหู</span></label>
+                        <input type="radio" id="q2-t" name="q2" value="T"><label for="q2-t" class="radio-label"><span class="radio-indicator"></span><span class="text-content">T. ฉลาด น่าสนใจ มีสาระ</span></label>
+                        <input type="radio" id="q2-a" name="q2" value="A"><label for="q2-a" class="radio-label"><span class="radio-indicator"></span><span class="text-content">A. มีเอกลักษณ์ งานสวย น่าหลงไหล</span></label>
+                    </div>
+                </div>
+
+                <div class="quiz-group">
+                    <p class="question">3. อะไรคือสิ่งที่คุณให้ความสำคัญที่สุดเวลาไลฟ์ ? <span style="color:red">*</span></p>
+                    <div class="options-grid">
+                        <input type="radio" id="q3-f" name="q3" value="F" required><label for="q3-f" class="radio-label"><span class="radio-indicator"></span><span class="text-content">F. ให้คนดูยิ้มและหัวเราะ</span></label>
+                        <input type="radio" id="q3-g" name="q3" value="G"><label for="q3-g" class="radio-label"><span class="radio-indicator"></span><span class="text-content">G. สร้างความรู้สึกดี ๆ ให้คนดู</span></label>
+                        <input type="radio" id="q3-c" name="q3" value="C"><label for="q3-c" class="radio-label"><span class="radio-indicator"></span><span class="text-content">C. พูดคุยแบบมีสติ และนุ่มนวล</span></label>
+                        <input type="radio" id="q3-t" name="q3" value="T"><label for="q3-t" class="radio-label"><span class="radio-indicator"></span><span class="text-content">T. การสื่อสารที่ชัดเจนและเข้าใจง่าย</span></label>
+                        <input type="radio" id="q3-a" name="q3" value="A"><label for="q3-a" class="radio-label"><span class="radio-indicator"></span><span class="text-content">A. ภาพรวมต้องสวยงาม และครีเอทีฟ</span></label>
+                    </div>
+                </div>
+
+                <div class="quiz-group">
+                    <p class="question">4. เวลาคุณอยู่ต่อหน้ากล้อง คุณเป็นคนแบบไหน ? <span style="color:red">*</span></p>
+                    <div class="options-grid">
+                        <input type="radio" id="q4-f" name="q4" value="F" required><label for="q4-f" class="radio-label"><span class="radio-indicator"></span><span class="text-content">F. แพรวพราว มีพลัง สนุก</span></label>
+                        <input type="radio" id="q4-g" name="q4" value="G"><label for="q4-g" class="radio-label"><span class="radio-indicator"></span><span class="text-content">G. ยิ้มง่าย อบอุ่น ละมุน</span></label>
+                        <input type="radio" id="q4-c" name="q4" value="C"><label for="q4-c" class="radio-label"><span class="radio-indicator"></span><span class="text-content">C. สุขุม เงียบ แต่จริงใจ</span></label>
+                        <input type="radio" id="q4-t" name="q4" value="T"><label for="q4-t" class="radio-label"><span class="radio-indicator"></span><span class="text-content">T. พูดเก่ง อธิบายดี</span></label>
+                        <input type="radio" id="q4-a" name="q4" value="A"><label for="q4-a" class="radio-label"><span class="radio-indicator"></span><span class="text-content">A. โพสต์สวย ทำภาพสวย ใส่ดีเทลเยอะ</span></label>
+                    </div>
+                </div>
+
+                <div class="quiz-group">
+                    <p class="question">5. สไตล์การพูดของคุณเป็นแบบไหนมากที่สุด ? <span style="color:red">*</span></p>
+                    <div class="options-grid">
+                        <input type="radio" id="q5-f" name="q5" value="F" required><label for="q5-f" class="radio-label"><span class="radio-indicator"></span><span class="text-content">F. ติดตลก ชวนหัวเราะ</span></label>
+                        <input type="radio" id="q5-g" name="q5" value="G"><label for="q5-g" class="radio-label"><span class="radio-indicator"></span><span class="text-content">G. นุ่มนวล ใส่ใจทุกคำพูด</span></label>
+                        <input type="radio" id="q5-c" name="q5" value="C"><label for="q5-c" class="radio-label"><span class="radio-indicator"></span><span class="text-content">C. เบา สงบ ไม่เร่งรีบ</span></label>
+                        <input type="radio" id="q5-t" name="q5" value="T"><label for="q5-t" class="radio-label"><span class="radio-indicator"></span><span class="text-content">T. ชัดเจน มีโครงเรื่อง</span></label>
+                        <input type="radio" id="q5-a" name="q5" value="A"><label for="q5-a" class="radio-label"><span class="radio-indicator"></span><span class="text-content">A. โชว์สิ่งของ / เทคนิคมากกว่าพูด</span></label>
+                    </div>
+                </div>
+
+                <div class="quiz-group">
+                    <p class="question">6. ภาพลักษณ์แบบไหนที่คุณอยากให้คนดูจำคุณได้ ? <span style="color:red">*</span></p>
+                    <div class="options-grid">
+                        <input type="radio" id="q6-f" name="q6" value="F" required><label for="q6-f" class="radio-label"><span class="radio-indicator"></span><span class="text-content">F. Entertainer สนุก ไม่เครียด</span></label>
+                        <input type="radio" id="q6-g" name="q6" value="G"><label for="q6-g" class="radio-label"><span class="radio-indicator"></span><span class="text-content">G. Soft Power ละมุนและมีเสน่ห์</span></label>
+                        <input type="radio" id="q6-c" name="q6" value="C"><label for="q6-c" class="radio-label"><span class="radio-indicator"></span><span class="text-content">C. Calm & Peaceful</span></label>
+                        <input type="radio" id="q6-t" name="q6" value="T"><label for="q6-t" class="radio-label"><span class="radio-indicator"></span><span class="text-content">T. Intellectual มีสาระ</span></label>
+                        <input type="radio" id="q6-a" name="q6" value="A"><label for="q6-a" class="radio-label"><span class="radio-indicator"></span><span class="text-content">A. Creative / Aesthetic</span></label>
+                    </div>
+                </div>
+
+                <div class="quiz-group">
+                    <p class="question">7. คอนเทนต์ที่คุณอยากไลฟ์มากที่สุดคือ ? <span style="color:red">*</span></p>
+                    <div class="options-grid">
+                        <input type="radio" id="q7-f" name="q7" value="F" required><label for="q7-f" class="radio-label"><span class="radio-indicator"></span><span class="text-content">F. เกม / ความสนุก / Reaction</span></label>
+                        <input type="radio" id="q7-g" name="q7" value="G"><label for="q7-g" class="radio-label"><span class="radio-indicator"></span><span class="text-content">G. แกะของ พูดคุย เบาสบาย</span></label>
+                        <input type="radio" id="q7-c" name="q7" value="C"><label for="q7-c" class="radio-label"><span class="radio-indicator"></span><span class="text-content">C. ASMR / Chill Talk</span></label>
+                        <input type="radio" id="q7-t" name="q7" value="T"><label for="q7-t" class="radio-label"><span class="radio-indicator"></span><span class="text-content">T. อธิบายความรู้ / เล่าเรื่อง</span></label>
+                        <input type="radio" id="q7-a" name="q7" value="A"><label for="q7-a" class="radio-label"><span class="radio-indicator"></span><span class="text-content">A. งานศิลป์ / แต่งหน้า / DIY</span></label>
+                    </div>
+                </div>
+
+                <div class="quiz-group">
+                    <p class="question">8. ถ้าต้องเลือกธีมไลฟ์ประจำตัว 1 แบบ คุณจะเลือกแบบไหน ? <span style="color:red">*</span></p>
+                    <div class="options-grid">
+                        <input type="radio" id="q8-f" name="q8" value="F" required><label for="q8-f" class="radio-label"><span class="radio-indicator"></span><span class="text-content">F. Variety สนุกทุกวัน</span></label>
+                        <input type="radio" id="q8-g" name="q8" value="G"><label for="q8-g" class="radio-label"><span class="radio-indicator"></span><span class="text-content">G. Soft Talk ไลฟ์ฟีลอบอุ่น</span></label>
+                        <input type="radio" id="q8-c" name="q8" value="C"><label for="q8-c" class="radio-label"><span class="radio-indicator"></span><span class="text-content">C. Relax ไลฟ์เรื่อย ๆ ชิล ๆ</span></label>
+                        <input type="radio" id="q8-t" name="q8" value="T"><label for="q8-t" class="radio-label"><span class="radio-indicator"></span><span class="text-content">T. Knowledge ไลฟ์ให้สาระ</span></label>
+                        <input type="radio" id="q8-a" name="q8" value="A"><label for="q8-a" class="radio-label"><span class="radio-indicator"></span><span class="text-content">A. Creative ไลฟ์โชว์งานหรือเทคนิค</span></label>
+                    </div>
+                </div>
+
+                <div class="quiz-group">
+                    <p class="question">9. เวลาคนดูทัก คุณตอบแบบไหน ? <span style="color:red">*</span></p>
+                    <div class="options-grid">
+                        <input type="radio" id="q9-f" name="q9" value="F" required><label for="q9-f" class="radio-label"><span class="radio-indicator"></span><span class="text-content">F. ตอบแบบเพื่อน พูดเล่นได้</span></label>
+                        <input type="radio" id="q9-g" name="q9" value="G"><label for="q9-g" class="radio-label"><span class="radio-indicator"></span><span class="text-content">G. ให้ความห่วงใย อบอุ่น</span></label>
+                        <input type="radio" id="q9-c" name="q9" value="C"><label for="q9-c" class="radio-label"><span class="radio-indicator"></span><span class="text-content">C. ตอบนุ่ม ๆ แบบใจเย็น</span></label>
+                        <input type="radio" id="q9-t" name="q9" value="T"><label for="q9-t" class="radio-label"><span class="radio-indicator"></span><span class="text-content">T. ตอบละเอียด อธิบายชัดเจน</span></label>
+                        <input type="radio" id="q9-a" name="q9" value="A"><label for="q9-a" class="radio-label"><span class="radio-indicator"></span><span class="text-content">A. ตอบพร้อมโชว์สิ่งที่กำลังทำ</span></label>
+                    </div>
+                </div>
+
+                <div class="quiz-group">
+                    <p class="question">10. ถ้าไลฟ์เงียบ คุณจะทำอย่างไร ? <span style="color:red">*</span></p>
+                    <div class="options-grid">
+                        <input type="radio" id="q10-f" name="q10" value="F" required><label for="q10-f" class="radio-label"><span class="radio-indicator"></span><span class="text-content">F. ลองพูดเรื่องสนุก ๆ ดึงพลัง</span></label>
+                        <input type="radio" id="q10-g" name="q10" value="G"><label for="q10-g" class="radio-label"><span class="radio-indicator"></span><span class="text-content">G. ถามไถ่คนดูด้วยความอ่อนโยน</span></label>
+                        <input type="radio" id="q10-c" name="q10" value="C"><label for="q10-c" class="radio-label"><span class="radio-indicator"></span><span class="text-content">C. พูดเรื่องเบา ๆ ให้บรรยากาศสบาย</span></label>
+                        <input type="radio" id="q10-t" name="q10" value="T"><label for="q10-t" class="radio-label"><span class="radio-indicator"></span><span class="text-content">T. ตั้งคำถามให้คนตอบ</span></label>
+                        <input type="radio" id="q10-a" name="q10" value="A"><label for="q10-a" class="radio-label"><span class="radio-indicator"></span><span class="text-content">A. ทำอะไรสวย ๆ ให้คนดูสนใจ</span></label>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn-nav btn-secondary" onclick="goToStep(1)">ย้อนกลับ</button>
+                    <button type="submit" id="submitBtn" class="btn-nav btn-primary">ดูผลลัพธ์</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <div id="resEmoji" class="result-emoji"></div>
+                <h2 id="resTitle" class="result-title"></h2>
+                <p id="resTraits" class="result-traits"></p>
+            </div>
+            <div id="resDesc" class="result-body"></div>
+            <p class="capture-hint">แคปหน้าจอเพื่อบันทึกผลลัพธ์ ICON ของคุณ</p>
+        </div>
+    </div>
+
+    <script>
+        const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyIPUlb5CFyplfAfhWWogrBMzcib62rb3D7QUFnKOoR-IKXdHcJRiU4ajAwRWm8LcfD/exec"; 
+
+        // ฟังก์ชันเริ่มจากหน้า Landing
+        function startJourney() {
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('quizForm').classList.add('show');
+            // เริ่มที่ Step 1
+            document.querySelectorAll('.form-step').forEach(el => el.classList.remove('active'));
+            document.getElementById('step1').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ย้อนกลับไปหน้า Landing
+        function backToLanding() {
+            document.getElementById('quizForm').classList.remove('show');
+            // รอ Animation นิดนึงแล้วซ่อน
+            setTimeout(() => {
+                document.getElementById('quizForm').style.display = 'none';
+                document.getElementById('landingPage').style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 300);
+        }
+
+        function goToStep(stepNumber) {
+            const currentStepDiv = document.querySelector('.form-step.active');
+            
+            // Check validation if moving forward
+            if (stepNumber > 1) { 
+                const inputs = currentStepDiv.querySelectorAll('input[required]');
+                let isValid = true;
+                inputs.forEach(input => {
+                    if (input.type === 'radio') {
+                        // Radio logic handled in submit
+                    } else {
+                        if (!input.value.trim()) {
+                            isValid = false;
+                            input.style.borderColor = 'red';
+                        } else {
+                            input.style.borderColor = '#e0e0e0';
+                        }
+                    }
+                });
+
+                if (!isValid) {
+                    alert('กรุณากรอกข้อมูลให้ครบถ้วน');
+                    return;
+                }
+            }
+
+            document.querySelectorAll('.form-step').forEach(el => el.classList.remove('active'));
+            setTimeout(() => {
+                document.getElementById('step' + stepNumber).classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 100);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('quizForm');
+            const modal = document.getElementById('resultModal');
+            const closeBtn = document.querySelector('.close-btn');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Result Content Data
+            const resultsData = {
+                F: {
+                    title: "ICON of Fun (F)",
+                    emoji: "🎉",
+                    traits: "ร่าเริง สนุก | Variety, Game, Entertain",
+                    desc: `` // Placeholder
+                },
+                G: {
+                    title: "ICON of Glow (G)",
+                    emoji: "✨",
+                    traits: "มั่นใจ เปล่งประกาย | Beauty, Lifestyle, Self-love",
+                    desc: `` // Placeholder
+                },
+                C: {
+                    title: "ICON of Calm (C)",
+                    emoji: "🌷",
+                    traits: "ละมุน มีสติ | Healing, Soft Talk, Mindful",
+                    desc: `` // Placeholder
+                },
+                T: {
+                    title: "ICON of Talk (T)",
+                    emoji: "🎤",
+                    traits: "สื่อสารดี มีเสน่ห์ | Talk Show, Storytelling, Advice",
+                    desc: `` // Placeholder
+                },
+                A: {
+                    title: "ICON of Art (A)",
+                    emoji: "🎨",
+                    traits: "สร้างสรรค์ มีเอกลักษณ์ | Music, Drawing, DIY, Performance",
+                    desc: `` // Placeholder
+                }
+            };
+
+            // Populate Result Data
+            resultsData.F.desc = `<div class="res-keyword">คีย์เวิร์ด: ร่าเริง สนุก สนุกก่อนค่อยคิดทีหลัง / Energy คนมองแล้วยิ้ม</div><div class="res-topic">ตัวตนด้านใน</div><div class="res-text">เป็นคนอารมณ์ดี หัวเราะง่าย ชอบสร้างบรรยากาศให้คนรอบตัวมีความสุข เวลามีคนอยู่รอบตัวจะยิ่งมีพลัง เหมือนแบตชาร์จจากเสียงหัวเราะและคอมเมนต์ ไม่ชอบความตึงเครียดหรือบรรยากาศเครียด ๆ นาน ๆ เป็นพวก “พร้อมเล่นตลอดเวลา” ชอบเกม ชอบชาเลนจ์ ชอบอะไรที่ไม่จำเจ</div><div class="res-topic">ฟีลเวลาไลฟ์</div><div class="res-text">ไลฟ์เต็มไปด้วยเสียงหัวเราะ เล่นมุก พูดคุยแบบเพื่อน ชอบเล่นเกมกับคนดู, Spin Wheel, ทายคำ, เกมตอบคำถาม, โหวต เหมาะกับไลฟ์ที่มี Interaction สูง เช่น Variety, เกม, Challenge, Reaction ฮา ๆ</div><div class="res-topic">จุดแข็ง</div><div class="res-text">คนดูจะรู้สึกว่า “อยากกลับมาอีก” เพราะสนุก สร้างคอมมูนิตี้ได้ง่าย คนดูจะรู้สึกเป็นเพื่อน เป็นตัวดึงบรรยากาศห้องให้ไม่เงียบ</div><div class="trick-box"><div class="trick-header">✔ ทริคของครีเอเตอร์สาย Fun ให้ได้ของขวัญมากขึ้น</div><ul class="trick-list"><li>ทำ Challenge ที่มีผลลัพธ์ชัดเจนเมื่อได้รับ Gift เช่น “ได้ดอกไม้ 1 อัน = เปิดสุ่ม 1 ครั้ง” หรือ “ครบ 5 ดอก = ทำท่าฮา ๆ / เปิดไข่สุ่ม”</li><li>สร้างเกมให้คนดูมีส่วนร่วม เช่น Spin wheel หรือ ทายคำ</li><li>ใช้เสียง Reaction ตลก ๆ ตอนรับของขวัญ → เพิ่ม dopamine ให้คนดู</li></ul></div>`;
+            resultsData.G.desc = `<div class="res-keyword">คีย์เวิร์ด: มั่นใจ เปล่งประกาย มีเสน่ห์แบบ “ฉันรักตัวเองและดูแลตัวเอง”</div><div class="res-topic">ตัวตนด้านใน</div><div class="res-text">เป็นคนที่ใส่ใจภาพลักษณ์ แต่ไม่ใช่แค่สวยภายนอก แต่อยากให้ตัวเอง “ดูดีจากข้างใน” เชื่อในพลังของการพัฒนาตัวเอง ทั้งเรื่องบุคลิก ทัศนคติ ไลฟ์สไตล์ ชอบแชร์สิ่งที่ตัวเองลองแล้ว เช่น สกินแคร์, เมคอัพ, แฟชั่น, กาแฟที่ชอบ, คาเฟ่โปรด มีความมั่นใจในตัวเองระดับหนึ่ง และอยากส่งต่อความมั่นใจนั้นให้คนอื่นด้วย</div><div class="res-topic">ฟีลเวลาไลฟ์</div><div class="res-text">บรรยากาศเหมือนมานั่งคุยกับเพื่อนสวย ๆ ที่เราอยากเป็นแบบเขา เล่าไลฟ์สไตล์, Get ready with me, แต่งหน้า, แต่งตัว, จัดมุมห้อง, รีวิวของที่ใช้จริง พูดเรื่อง Self-love, การดูแลตัวเอง, การตั้งมาตรฐานชีวิต</div><div class="res-topic">จุดแข็ง</div><div class="res-text">ดึงดูดคนที่ “อยากพัฒนาตัวเอง” ได้ดีมาก เหมาะกับงาน Beauty, Lifestyle, รีวิวสินค้า, แบรนด์คอลแลป เป็นแรงบันดาลใจให้คนดูอยากลุกขึ้นมาดูแลตัวเอง</div><div class="trick-box"><div class="trick-header">✔ ทริคครีเอเตอร์สาย Glow ให้ได้ของขวัญมากขึ้น</div><ul class="trick-list"><li>ทำ Glow Goals: “ครบ 10 ดอก = เปลี่ยนลุคแต่งหน้า live”</li><li>ใช้บุคลิกมั่นใจแต่สุภาพให้เป็นประโยชน์ เช่น “วันนี้กำลังใจน้อยหน่อย ขอ 1 ดอกเรียกพลังค่ะ ✨”</li><li>ทำมุมกล้อง แสง ให้สวย → ความ aesthetic กระตุ้นของขวัญ</li></ul></div>`;
+            resultsData.C.desc = `<div class="res-keyword">คีย์เวิร์ด: ละมุน มีสติ ฟังแล้วใจนุ่ม / เป็นพื้นที่ปลอดภัย</div><div class="res-topic">ตัวตนด้านใน</div><div class="res-text">เป็นคนฟังเก่ง รับฟังปัญหาคนอื่นได้ดี ไม่ชอบดราม่า ไม่ชอบการเผชิญหน้า ใช้ความนุ่มและสติแก้สิ่งต่าง ๆ มักจะเติบโตมาพร้อมการเยียวยาตัวเอง เลยเข้าใจความรู้สึกของคนที่เจ็บ / เหนื่อยง่าย คำพูดจะมีน้ำหนัก เพราะมาจากประสบการณ์+การทบทวนตัวเอง</div><div class="res-topic">ฟีลเวลาไลฟ์</div><div class="res-text">ไฟ/เสียง/บรรยากาศจะนุ่ม เหมือนเปิดไลฟ์แล้ว “ใจมันช้าลง” พูดเรื่อง Healing, ความคิด, ความรู้สึก, ชีวิต, การพักใจ ให้คำแนะนำ ให้กำลังใจ รับฟังเรื่องของคนดูแบบจริงใจ</div><div class="res-topic">จุดแข็ง</div><div class="res-text">สร้างความผูกพันลึกกับคนดูได้ดีมาก คนดูจะรู้สึกว่า ‘ไว้ใจได้’ เหมาะกับไลฟ์ปรึกษา, Soft talk, Mindfulness, Tarot แบบละมุน, เขียน journal, ASMR พูดเบา ๆ คนดูจะเปิดไลฟ์ไว้เป็น “ที่พิงใจ”</div><div class="trick-box"><div class="trick-header">✔ ทริคของครีเอเตอร์สาย Calm ให้ได้ของขวัญมากขึ้น</div><ul class="trick-list"><li>ใช้คำขอบคุณนุ่ม ๆ เช่น “ขอบคุณสำหรับพลังงานดี ๆ นะคะ ดอกนี้ทำให้ใจอุ่นขึ้นเลยค่ะ 🌷”</li><li>ทำ Healing Ritual: “ครบ 5 ดอกวันนี้ เราจะทำช่วง Affirmation พิเศษนะคะ”</li><li>คนดูของกลุ่ม Calm ชอบ atmosphere → จัดองค์ประกอบให้ละมุน</li></ul></div>`;
+            resultsData.T.desc = `<div class="res-keyword">คีย์เวิร์ด: สื่อสารดี มีเสน่ห์ พูดเก่ง เล่าเรื่องสนุก</div><div class="res-topic">ตัวตนด้านใน</div><div class="res-text">คิดเร็ว พูดคล่อง เล่าเรื่องเป็น เหมือนคนที่เพื่อนอยากให้เล่าทุกเรื่อง ชอบแบ่งปันความรู้หรือประสบการณ์ของตัวเอง เวลาเล่าเรื่องจะวางโครงในหัวได้เองโดยไม่รู้ตัว สนุกกับการเห็นคนฟัง “อ๋อ” หรือ “ได้อะไรกลับไป”</div><div class="res-topic">ฟีลเวลาไลฟ์</div><div class="res-text">เหมือนดู Talk Show / พอดแคสต์แบบมีภาพ เล่าเรื่องชีวิต, เรื่องงาน, มุมมอง, ประสบการณ์, เคสจริง ดูดคนดูด้วยเรื่องเล่า, การตั้งคำถาม, การให้มุมมอง</div><div class="res-topic">จุดแข็ง</div><div class="res-text">เหมาะกับคอนเทนต์ให้ความรู้ / เล่าเคส / แบ่งปันประสบการณ์ ทำ Live Q&A ได้ดีมาก คนดูจะรู้สึกว่า “ได้ทั้งสาระและเพื่อนคุย”</div><div class="trick-box"><div class="trick-header">✔ ทริคของครีเอเตอร์สาย Talk ให้ได้ของขวัญมากขึ้น</div><ul class="trick-list"><li>ทำ “Story Unlock”: “ถ้าได้ 3 ดอก จะเล่าต่ออีกหนึ่งพาร์ทนะคะ”</li><li>ทำ Mini Advice Session: “ครบ 5 ดอก = เปิดช่วงให้คำแนะนำส่วนตัว 1 คน”</li><li>ใช้น้ำเสียงจริงใจและชัดเจน ใช้ประโยชน์จากการตั้งคำถาม</li></ul></div>`;
+            resultsData.A.desc = `<div class="res-keyword">คีย์เวิร์ด: สร้างสรรค์ มีเอกลักษณ์ “ฉันจะเล่าเรื่องผ่านงานของฉัน”</div><div class="res-topic">ตัวตนด้านใน</div><div class="res-text">ชอบสร้างสิ่งใหม่ ๆ ไม่ชอบอะไรที่เหมือนใคร มักคิดเป็นภาพ เสียง หรือ movement มากกว่าคำพูด ใช้ศิลปะ/การแสดง/ดนตรี/ไพ่/การเต้น เป็นภาษาของตัวเอง อาจจะเป็นคนเก็บตัวหน่อย แต่เวลาได้แสดงงานของตัวเองจะเปล่งประกายมาก</div><div class="res-topic">ฟีลเวลาไลฟ์</div><div class="res-text">เหมือน “นั่งดูศิลปินทำงานใกล้ ๆ” เล่นดนตรี, ร้องเพลง, เต้น, วาดรูป, วาด tarot aesthetic, ทำ DIY, ทำ craft มีความ unique สูง คนดูจะรู้สึกว่าไลฟ์นี้ไม่เหมือนห้องอื่น</div><div class="res-topic">จุดแข็ง</div><div class="res-text">แตกต่างชัดเจน สามารถสร้าง character ได้แรงมาก มีโอกาสต่อยอดไปทางคอนเทนต์ YouTube, Clip, Reels, Brand collab ถ้าจับ mood & tone ดี จะกลายเป็น “ห้องที่มาแล้วรู้สึกสวย/เท่/ขลัง”</div><div class="trick-box"><div class="trick-header">✔ ทริคของครีเอเตอร์สาย Art ให้ได้ของขวัญมากขึ้น</div><ul class="trick-list"><li>ทำ “Art for Gift”: “ครบ 3 ดอก = วาดดอกไม้ 1 ดอกให้คุณนะคะ”</li><li>ตั้ง Stage Mood ให้มีความ aesthetic → กระตุ้นให้คนอยากให้</li><li>ทำกิจกรรม “เลือกสีดอกไม้แล้วฉันวาดให้”</li></ul></div>`;
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Final Check
+                const inputs = document.getElementById('step2').querySelectorAll('input[required]');
+                let isValid = true;
+                inputs.forEach(input => {
+                    const name = input.name;
+                    if (!document.querySelector(`input[name="${name}"]:checked`)) isValid = false;
+                });
+
+                if (!isValid) {
+                    alert('กรุณาตอบคำถามให้ครบทุกข้อครับ');
+                    return;
+                }
+
+                // Loading
+                const originalBtnText = submitBtn.innerText;
+                submitBtn.innerText = "กำลังประมวลผล...";
+                submitBtn.disabled = true;
+
+                const formData = new FormData(form);
+                const dataObj = {};
+                const scores = { F: 0, G: 0, C: 0, T: 0, A: 0 };
+
+                for (let [key, value] of formData.entries()) {
+                    dataObj[key] = value;
+                    if (['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10'].includes(key)) {
+                        if (scores.hasOwnProperty(value)) scores[value]++;
+                    }
+                }
+
+                let maxScore = 0;
+                let resultKey = 'F'; 
+                for (const [key, value] of Object.entries(scores)) {
+                    if (value > maxScore) {
+                        maxScore = value;
+                        resultKey = key;
+                    }
+                }
+
+                // Send to Webhook
+                fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dataObj)
+                });
+
+                // Show Result
+                const data = resultsData[resultKey];
+                document.getElementById('resTitle').textContent = data.title;
+                document.getElementById('resEmoji').textContent = data.emoji;
+                document.getElementById('resTraits').textContent = data.traits;
+                document.getElementById('resDesc').innerHTML = data.desc;
+
+                modal.classList.add('show');
+                submitBtn.innerText = originalBtnText;
+                submitBtn.disabled = false;
+            });
+
+            // Logic กลับหน้าแรกเมื่อปิด Modal
+            const resetAndGoHome = () => {
+                modal.classList.remove('show');
+                form.reset(); // ล้างค่า
+                
+                // กลับไปหน้า Landing
+                document.getElementById('quizForm').classList.remove('show');
+                setTimeout(() => {
+                    document.getElementById('quizForm').style.display = 'none';
+                    document.getElementById('landingPage').style.display = 'block';
+                    document.querySelectorAll('.form-step').forEach(el => el.classList.remove('active'));
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 300);
+            };
+
+            closeBtn.onclick = resetAndGoHome;
+            window.onclick = (e) => { 
+                if (e.target == modal) {
+                    resetAndGoHome();
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
